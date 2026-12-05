@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Vértice 3D — protótipo estático de demonstração.
