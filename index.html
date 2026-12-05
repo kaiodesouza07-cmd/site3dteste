@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090a" />
+  <meta name="description" content="Vértice 3D — marketplace e estúdio de fabricação digital. Objetos impressos em 3D, peças personalizadas e orçamento imediato com precisão industrial." />
+  <meta property="og:title" content="Vértice 3D — Fabricação digital de precisão" />
+  <meta property="og:description" content="Marketplace premium de impressão 3D: produtos autorais, impressão sob demanda e engenharia de peças personalizadas." />
+  <meta property="og:type" content="website" />
+  <title>Vértice 3D — Fabricação digital de precisão</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090a'/%3E%3Cpath d='M16 20h10l6 24 6-24h10L38 50H26L16 20Z' fill='%23d3f34a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#view">Pular para o conteúdo</a>
+
+  <div class="demo-bar" id="demoBar">
+    <div class="container demo-bar-inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <p><strong>Ambiente de demonstração.</strong> Produtos, pedidos e pagamentos são ilustrativos — nenhuma cobrança é realizada.</p>
+      <button class="demo-close" id="demoBarClose" aria-label="Fechar aviso de demonstração">×</button>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M6 9h9.4L20 28.2 24.6 9H34L25.8 34H14.2L6 9Z" fill="currentColor"/><path d="M20 9h14l-4.2 12H23L20 9Z" fill="currentColor" opacity=".28"/></svg>
+        </span>
+        <span class="brand-type">VÉRTICE<span>3D</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#/" data-nav="/">Início</a>
+        <a href="#/loja" data-nav="/loja">Produtos</a>
+        <a href="#/loja?view=categorias" data-nav="/categorias">Categorias</a>
+        <a href="#/personalizado" data-nav="/personalizado">Personalizados</a>
+        <a href="#/sobre" data-nav="/sobre">Sobre</a>
+        <a href="#/suporte" data-nav="/suporte">Suporte</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btnSearch" aria-label="Pesquisar produtos" title="Pesquisar (/)">
+          <span data-icon="search"></span>
+        </button>
+        <a class="icon-btn icon-desktop" href="#/conta?tab=favoritos" aria-label="Favoritos">
+          <span data-icon="heart"></span>
+          <span class="count-badge" id="favCount" hidden>0</span>
+        </a>
+        <a class="icon-btn icon-desktop" href="#/conta" aria-label="Minha conta" id="accountLink">
+          <span data-icon="user"></span>
+        </a>
+        <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho">
+          <span data-icon="bag"></span>
+          <span class="count-badge" id="cartCount" hidden>0</span>
+        </button>
+        <button class="icon-btn mobile-only" id="btnMenu" aria-label="Abrir menu" aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <nav aria-label="Menu móvel">
+      <a href="#/">Início</a>
+      <a href="#/loja">Produtos</a>
+      <a href="#/loja?view=categorias">Categorias</a>
+      <a href="#/personalizado">Personalizados</a>
+      <a href="#/sobre">Sobre nós</a>
+      <a href="#/suporte">Suporte</a>
+      <a href="#/conta">Minha conta</a>
+      <a href="#/conta?tab=favoritos">Favoritos</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <span>Fabricação digital · Rio de Janeiro</span>
+      <span class="mono">±0,10 mm</span>
+    </div>
+  </div>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M6 9h9.4L20 28.2 24.6 9H34L25.8 34H14.2L6 9Z" fill="currentColor"/><path d="M20 9h14l-4.2 12H23L20 9Z" fill="currentColor" opacity=".28"/></svg>
+            </span>
+            <span class="brand-type">VÉRTICE<span>3D</span></span>
+          </a>
+          <p>Fabricação digital de precisão. Objetos autorais, peças sob medida e produção sob demanda.</p>
+          <div class="footer-social">
+            <a href="#/suporte" aria-label="Atendimento"><span data-icon="message"></span></a>
+            <a href="#/suporte" aria-label="Central de ajuda"><span data-icon="help"></span></a>
+            <a href="#/sobre" aria-label="Sobre a Vértice"><span data-icon="spark"></span></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Marketplace</h3>
+          <a href="#/loja">Todos os produtos</a>
+          <a href="#/loja?cat=decor">Decoração</a>
+          <a href="#/loja?cat=iluminacao">Iluminação</a>
+          <a href="#/loja?cat=escritorio">Escritório</a>
+          <a href="#/loja?cat=arte">Arte e colecionáveis</a>
+        </div>
+        <div class="footer-col">
+          <h3>Estúdio</h3>
+          <a href="#/personalizado">Orçamento de impressão</a>
+          <a href="#/personalizado">Enviar arquivo 3D</a>
+          <a href="#/sobre">Como produzimos</a>
+          <a href="#/suporte">Materiais e acabamentos</a>
+        </div>
+        <div class="footer-col">
+          <h3>Conta</h3>
+          <a href="#/entrar">Entrar</a>
+          <a href="#/cadastro">Criar conta</a>
+          <a href="#/conta?tab=pedidos">Meus pedidos</a>
+          <a href="#/conta?tab=favoritos">Favoritos</a>
+          <a href="#/conta?tab=cupons">Cupons</a>
+        </div>
+        <div class="footer-col">
+          <h3>Suporte</h3>
+          <a href="#/suporte">Central de ajuda</a>
+          <a href="#/suporte?tab=chamados">Abrir chamado</a>
+          <a href="#/suporte">Prazos e entregas</a>
+          <a href="#/suporte">Trocas e devoluções</a>
+          <a href="#/admin">Painel administrativo</a>
+        </div>
+      </div>
+
+      <div class="footer-newsletter">
+        <div>
+          <span class="eyebrow">VÉRTICE JOURNAL</span>
+          <h3>Lançamentos, bastidores de produção e engenharia aplicada.</h3>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail">Seu e-mail</label>
+          <input class="input" type="email" id="newsletterEmail" placeholder="seu@email.com" required autocomplete="email" />
+          <button class="btn btn-primary" type="submit">Assinar</button>
+          <p class="form-note" id="newsletterNote" role="status"></p>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Vértice 3D. Projeto de demonstração — sem operação comercial real.</p>
+        <div class="footer-legal">
+          <a href="#/sobre">Termos</a>
+          <a href="#/sobre">Privacidade</a>
+          <button type="button" class="link-btn" id="resetDemo">Redefinir dados demo</button>
+          <span class="mono">v1.0</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">SUA SELEÇÃO</span>
+        <h2>Carrinho <span class="mono" id="drawerCount">(0)</span></h2>
+      </div>
+      <button class="icon-btn" id="closeCart" aria-label="Fechar carrinho"><span data-icon="close"></span></button>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-foot" id="cartDrawerFoot"></div>
+  </aside>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="search-head">
+        <span id="searchTitle" class="eyebrow">PESQUISA INTELIGENTE</span>
+        <button class="icon-btn" id="closeSearch" aria-label="Fechar pesquisa"><span data-icon="close"></span></button>
+      </div>
+      <div class="search-input-wrap">
+        <span data-icon="search"></span>
+        <label class="sr-only" for="searchInput">Pesquisar produtos</label>
+        <input id="searchInput" type="search" placeholder="Busque por vasos, luminárias, materiais…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-foot">
+        <span><span class="kbd-dark">↵</span> abrir produto</span>
+        <span><span class="kbd-dark">/</span> pesquisar</span>
+        <a href="#/loja" id="searchAllLink">Ver catálogo completo →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <div id="modalRoot"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/pages-core.js"></script>
+  <script src="assets/js/pages-flow.js"></script>
+  <script src="assets/js/pages-account.js"></script>
+  <script src="assets/js/pages-admin.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
