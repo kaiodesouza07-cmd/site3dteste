@@ -9,77 +9,147 @@
 
   /* ---------------------------------- HOME --------------------------------- */
   V.pages.home = {
-    title: "Vértice 3D — Impressão 3D com acabamento de estúdio",
-    description: "Peças autorais, protótipos e objetos sob medida. Impressão 3D sob demanda no Rio de Janeiro, com inspeção dimensional e acabamento manual.",
+    title: "Vértice 3D — Fabricação digital de precisão",
+    description: "Marketplace premium de impressão 3D: objetos autorais, peças sob medida, orçamento imediato e acompanhamento de fabricação.",
     render() {
       const products = V.store.get().products;
       const featured = products.filter((p) => p.featured).slice(0, 4);
       const cats = V.data.categories;
 
       return (
-        '<div class="home-editorial">' +
-          '<section class="he-hero">' +
-            '<div class="container">' +
-              '<div class="he-topline"><span>Estúdio de impressão 3D · Rio de Janeiro</span><span class="he-status"><i></i> Protótipo de demonstração</span></div>' +
-              '<div class="he-hero-grid">' +
-                '<div class="he-hero-copy">' +
-                  '<h1>Impressão 3D<br />com acabamento<br /><em>de estúdio.</em></h1>' +
-                  '<p class="he-lead">Peças autorais, protótipos e objetos sob medida. Produzimos no Rio de Janeiro, com inspeção dimensional e acabamento manual antes de cada envio.</p>' +
-                  '<div class="he-actions">' +
-                    '<a class="he-btn" href="#/loja">Ver catálogo ' + ui.icon("arrow") + "</a>" +
-                    '<a class="he-text-link" href="#/personalizado">Enviar um arquivo 3D ' + ui.icon("arrowUp") + "</a>" +
-                  "</div>" +
-                "</div>" +
-                '<figure class="he-feature">' +
-                  '<div class="he-feature-art">' + V.art.product("vase", 0, { label: "Vaso Helix impresso em 3D" }) + "</div>" +
-                  '<figcaption><div><strong>Vaso Helix</strong><span>PLA reciclado · 24 cm</span></div><span class="he-feature-num">01 / 12</span></figcaption>' +
-                "</figure>" +
+        '<section class="hero">' +
+          '<div class="hero-noise" aria-hidden="true"></div>' +
+          '<div class="container hero-grid">' +
+            '<div class="hero-copy">' +
+              '<div class="hero-eyebrow"><span class="pulse-dot"></span> Fabricação digital · Rio de Janeiro</div>' +
+              '<h1>O impossível<br />agora tem <em>forma.</em></h1>' +
+              '<p class="hero-sub">Marketplace e estúdio de impressão 3D. Objetos autorais prontos para levar, ou a sua ideia fabricada camada por camada com precisão de engenharia.</p>' +
+              '<div class="hero-actions">' +
+                '<a class="btn btn-primary btn-lg" href="#/loja">Explorar produtos ' + ui.icon("arrow") + "</a>" +
+                '<a class="btn btn-outline btn-lg" href="#/personalizado">Solicitar impressão personalizada</a>' +
               "</div>" +
-              '<div class="he-meta"><span>12 peças no catálogo</span><span>07 materiais</span><span>Tolerância ±0,10 mm</span><span>Envio para todo o Brasil</span></div>' +
-            "</div>" +
-          "</section>" +
-
-          '<section class="he-catalog">' +
-            '<div class="container">' +
-              '<div class="he-section-head"><div class="he-section-title"><span class="he-index">01</span><h2>Peças disponíveis.</h2></div><a class="he-text-link" href="#/loja">Catálogo completo ' + ui.icon("arrow") + "</a></div>" +
-              '<div class="he-products">' + featured.map((p) => editorialProduct(p)).join("") + "</div>" +
-            "</div>" +
-          "</section>" +
-
-          '<section class="he-cats">' +
-            '<div class="container he-cats-grid">' +
-              '<div class="he-cats-copy"><span class="he-index">02</span><h2>Encontre por<br />tipo de objeto.</h2><p>Do objeto de mesa à peça técnica. Cada categoria reúne modelos prontos para produzir.</p></div>' +
-              '<div class="he-cats-list">' + cats.map((cat, i) => editorialCategory(cat, i, products)).join("") + "</div>" +
-            "</div>" +
-          "</section>" +
-
-          '<section class="he-quote">' +
-            '<div class="container he-quote-grid">' +
-              '<div class="he-quote-copy"><span class="he-index">03</span><h2>Um orçamento<br />antes de <em>imprimir.</em></h2><p>Informe material e dimensões para ter uma referência. O valor final é confirmado após a análise do arquivo.</p><ul class="he-quote-list"><li>STL, OBJ, 3MF ou STEP</li><li>Análise humana antes da produção</li><li>Resposta em até um dia útil</li></ul></div>' +
-              '<div class="he-calc" id="miniCalc">' +
-                '<div class="he-calc-head"><span>Estimativa rápida</span><span>01 peça</span></div>' +
-                '<label class="he-field"><span>Material</span><select class="he-input" id="miniMaterial">' + V.data.materials.map((m) => '<option value="' + m.id + '">' + m.name + "</option>").join("") + "</select></label>" +
-                '<div class="he-dims">' +
-                  '<label class="he-field"><span>Largura (mm)</span><input class="he-input" type="number" id="miniW" value="90" min="10" max="400" /></label>' +
-                  '<label class="he-field"><span>Altura (mm)</span><input class="he-input" type="number" id="miniH" value="120" min="10" max="400" /></label>' +
-                  '<label class="he-field"><span>Prof. (mm)</span><input class="he-input" type="number" id="miniD" value="90" min="10" max="400" /></label>' +
-                "</div>" +
-                '<div class="he-result"><span>Total estimado</span><strong id="miniResult">R$ 0,00</strong><small id="miniMeta">—</small></div>' +
-                '<p class="he-note">Valor ilustrativo de demonstração. O orçamento final é confirmado após a análise do arquivo.</p>' +
-                '<a class="he-btn he-btn-light" href="#/personalizado">Refinar no estúdio ' + ui.icon("arrowUp") + "</a>" +
+              '<div class="hero-assure">' +
+                '<span>' + ui.icon("shield") + " Compra segura em ambiente de teste</span>" +
+                '<span>' + ui.icon("truck") + " Envio para todo o Brasil</span>" +
               "</div>" +
             "</div>" +
-          "</section>" +
-
-          '<section class="he-end">' +
-            '<div class="container he-end-inner">' +
-              '<span class="he-index">04</span>' +
-              '<h2>Pronto para<br /><em>materializar?</em></h2>' +
-              '<div class="he-end-actions"><a class="he-btn" href="#/loja">Ver produtos</a><a class="he-text-link" href="#/personalizado">Enviar arquivo 3D</a></div>' +
-              '<p class="he-end-note">Protótipo de demonstração · Nenhum pagamento é processado.</p>' +
+            '<div class="hero-stage" aria-label="Composição com o Vaso Helix">' +
+              '<div class="stage-halo"></div>' +
+              '<div class="stage-ring stage-ring-1"></div>' +
+              '<div class="stage-ring stage-ring-2"></div>' +
+              '<div class="stage-ring stage-ring-3"></div>' +
+              '<div class="hero-art">' + V.art.product("vase", 0, { label: "Vaso Helix impresso em 3D" }) + "</div>" +
+              '<div class="float-chip chip-1"><span class="mono">CAMADA</span><strong>0,12 mm</strong></div>' +
+              '<div class="float-chip chip-2"><span class="mono">MATERIAL</span><strong>PLA Premium</strong></div>' +
+              '<div class="float-chip chip-3"><span class="mono">TOLERÂNCIA</span><strong>±0,10 mm</strong></div>' +
+              '<div class="stage-caption"><span>Vaso Helix</span><span class="mono">EDIÇÃO 2026</span></div>' +
             "</div>" +
-          "</section>" +
-        "</div>"
+          "</div>" +
+          '<div class="container">' +
+            '<div class="hero-stats">' +
+              '<div><strong>±0,10<span>mm</span></strong><span class="mono">PRECISÃO DIMENSIONAL</span></div>' +
+              '<div><strong>07<span>mat.</span></strong><span class="mono">MATERIAIS TÉCNICOS</span></div>' +
+              '<div><strong>100<span>%</span></strong><span class="mono">SOB DEMANDA</span></div>' +
+              '<div><strong>48<span>h</span></strong><span class="mono">PARA INICIAR PRODUÇÃO</span></div>' +
+            "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<div class="marquee" aria-hidden="true"><div class="marquee-track">' +
+          marqueeItems() + marqueeItems() +
+        "</div></div>" +
+
+        '<section class="section">' +
+          '<div class="container">' +
+            ui.sectionHead("SELEÇÃO DO ESTÚDIO", "Peças que saem da <em>tela</em> e ocupam o mundo.", "Objetos autorais produzidos sob demanda, com curadoria de material e acabamento.", '<a class="btn btn-ghost" href="#/loja">Ver catálogo ' + ui.icon("arrow") + "</a>") +
+            '<div class="product-grid product-grid-4">' + featured.map((p) => ui.productCard(p)).join("") + "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<section class="section section-tight">' +
+          '<div class="container">' +
+            ui.sectionHead("NAVEGUE POR INTENÇÃO", "Categorias", "Do objeto decorativo à peça técnica de engenharia.", '<a class="btn btn-ghost" href="#/loja?view=categorias">Todas as categorias ' + ui.icon("arrow") + "</a>") +
+            '<div class="category-grid">' + cats.map((cat, i) => categoryTile(cat, i, products)).join("") + "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<section class="section process-section">' +
+          '<div class="container">' +
+            '<div class="process-head">' +
+              '<div><span class="eyebrow">DO ARQUIVO AO OBJETO</span><h2>Um processo<br />sem <em>atalhos.</em></h2></div>' +
+              '<p>Cada peça passa por validação técnica, simulação de impressão e inspeção dimensional antes de ser embalada. O mesmo rigor para um vaso e para um componente funcional.</p>' +
+            "</div>" +
+            '<div class="process-grid">' +
+              [["01", "Envie ou escolha", "Selecione um produto do catálogo ou envie seu arquivo STL, OBJ, 3MF ou STEP."],
+               ["02", "Analisamos", "Verificamos espessuras, tolerâncias, orientação de impressão e suportes necessários."],
+               ["03", "Produzimos", "Impressão em camadas de até 0,12 mm, com controle de temperatura e umidade do filamento."],
+               ["04", "Entregamos", "Acabamento manual, inspeção e embalagem técnica. Rastreio do estúdio até você."]]
+              .map((s) => '<div class="process-step reveal"><span class="process-num mono">' + s[0] + "</span><div class=\"process-line\"></div><h3>" + s[1] + "</h3><p>" + s[2] + "</p></div>").join("") +
+            "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<section class="section">' +
+          '<div class="container">' +
+            '<div class="custom-cta reveal">' +
+              '<div class="custom-cta-copy">' +
+                '<span class="eyebrow">ESTÚDIO DE PERSONALIZAÇÃO</span>' +
+                '<h2>Seu arquivo.<br />Nossa <em>precisão.</em></h2>' +
+                '<p>Envie um modelo 3D e receba uma estimativa imediata. Ajuste material, preenchimento e acabamento até encontrar o equilíbrio perfeito entre resistência, detalhe e custo.</p>' +
+                '<ul class="check-list">' +
+                  "<li>" + ui.icon("check") + " Upload de STL, OBJ, 3MF e STEP</li>" +
+                  "<li>" + ui.icon("check") + " Calculadora de orçamento em tempo real</li>" +
+                  "<li>" + ui.icon("check") + " Análise técnica humana antes da produção</li>" +
+                "</ul>" +
+                '<a class="btn btn-primary" href="#/personalizado">Abrir o estúdio ' + ui.icon("arrow") + "</a>" +
+              "</div>" +
+              '<div class="mini-calc" id="miniCalc">' +
+                '<div class="mini-calc-head"><span class="mono">ESTIMATIVA INSTANTÂNEA</span>' + ui.icon("spark") + "</div>" +
+                '<label class="mini-field"><span>Material</span><select class="input input-sm" id="miniMaterial">' +
+                  V.data.materials.map((m) => '<option value="' + m.id + '">' + m.name + "</option>").join("") +
+                "</select></label>" +
+                '<div class="mini-dims">' +
+                  '<label class="mini-field"><span>Largura (mm)</span><input class="input input-sm" type="number" id="miniW" value="90" min="10" max="400" /></label>' +
+                  '<label class="mini-field"><span>Altura (mm)</span><input class="input input-sm" type="number" id="miniH" value="120" min="10" max="400" /></label>' +
+                  '<label class="mini-field"><span>Prof. (mm)</span><input class="input input-sm" type="number" id="miniD" value="90" min="10" max="400" /></label>' +
+                "</div>" +
+                '<div class="mini-result"><span>Estimativa para 1 peça</span><strong id="miniResult">R$ 0,00</strong><small id="miniMeta">—</small></div>' +
+                '<p class="mini-note">' + ui.icon("info") + " Valor ilustrativo. O orçamento final é confirmado após análise do arquivo.</p>" +
+                '<a class="mini-link" href="#/personalizado">Refinar orçamento no estúdio ' + ui.icon("arrowUp") + "</a>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<section class="section section-tight">' +
+          '<div class="container">' +
+            ui.sectionHead("POR QUE VÉRTICE", "Engenharia por trás da estética.", "") +
+            '<div class="differential-grid">' +
+              differential("layers", "Camadas sob controle", "Perfis calibrados por material, com inspeção visual e dimensional em cada lote.") +
+              differential("shield", "Materiais rastreáveis", "Filamentos com lote e data registrados. Resina e nylon com ficha técnica disponível.") +
+              differential("refresh", "Produção circular", "Retalhos e peças com defeito são triturados e reintegrados como filamento reciclado.") +
+              differential("eye", "Acompanhamento real", "Sete etapas visíveis na sua conta, da confirmação do pedido à entrega.") +
+            "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<section class="section">' +
+          '<div class="container">' +
+            ui.sectionHead("EXPERIÊNCIAS", "Quem já materializou.", '<span class="demo-inline">' + ui.icon("info") + " Depoimentos ilustrativos de demonstração — não são clientes reais.</span>") +
+            '<div class="testimonial-grid">' + V.data.testimonials.map((t) => testimonial(t)).join("") + "</div>" +
+          "</div>" +
+        "</section>" +
+
+        '<section class="section section-final">' +
+          '<div class="container">' +
+            '<div class="final-cta reveal">' +
+              '<span class="eyebrow">PRONTO PARA COMEÇAR?</span>' +
+              '<h2>Existe uma forma<br />para cada <em>ideia.</em></h2>' +
+              '<p>Explore o catálogo ou traga o seu arquivo. O estúdio responde em até um dia útil.</p>' +
+              '<div class="final-actions"><a class="btn btn-primary btn-lg" href="#/loja">Explorar produtos</a><a class="btn btn-outline btn-lg" href="#/personalizado">Enviar arquivo 3D</a></div>' +
+            "</div>" +
+          "</div>" +
+        "</section>"
       );
     },
     mount(root) {
@@ -110,23 +180,9 @@
     }
   };
 
-  function editorialProduct(p) {
-    const cat = V.data.categories.find((c) => c.id === p.category);
-    return '<a class="he-product" href="#/produto/' + p.slug + '">' +
-      '<div class="he-product-art">' + V.art.product(p.kind, p.palette, { label: p.name }) + "</div>" +
-      '<div class="he-product-top"><h3>' + ui.esc(p.name) + "</h3><span>" + money(p.price) + "</span></div>" +
-      '<p>' + ui.esc(cat ? cat.name : "Catálogo") + " · " + ui.esc(p.material) + "</p>" +
-    "</a>";
-  }
-
-  function editorialCategory(cat, index, products) {
-    const count = products.filter((p) => p.category === cat.id).length;
-    return '<a class="he-cat" href="#/loja?cat=' + cat.id + '">' +
-      '<span class="he-cat-num">' + String(index + 1).padStart(2, "0") + "</span>" +
-      '<span class="he-cat-name">' + ui.esc(cat.name) + "</span>" +
-      '<span class="he-cat-count">' + count + " peças</span>" +
-      '<span class="he-cat-arrow">' + ui.icon("arrowUp") + "</span>" +
-    "</a>";
+  function marqueeItems() {
+    const items = ["PLA Premium", "PETG", "Resina 8K", "Nylon PA12", "TPU Flex", "PLA Reciclado", "ABS", "Acabamento manual"];
+    return '<div class="marquee-group">' + items.map((item) => '<span class="marquee-item"><i></i>' + item + "</span>").join("") + "</div>";
   }
 
   function categoryTile(cat, index, products) {
@@ -134,9 +190,23 @@
     return (
       '<a class="category-tile reveal" href="#/loja?cat=' + cat.id + '">' +
         '<div class="cat-art">' + V.art.product(cat.kind, (index + 1) % 6, { label: cat.name }) + "</div>" +
-        '<div class="cat-info"><span class="mono">' + String(index + 1).padStart(2, "0") + " — " + count + " peças</span><h3>" + ui.esc(cat.name) + '</h3><p>' + ui.esc(cat.tagline) + '</p><span class="cat-arrow">' + ui.icon("arrowUp") + "</span></div>" +
+        '<div class="cat-info"><span class="mono">' + String(index + 1).padStart(2, "0") + " — " + count + " peças</span><h3>" + cat.name + '</h3><p>' + cat.tagline + '</p><span class="cat-arrow">' + ui.icon("arrowUp") + "</span></div>" +
       "</a>"
     );
+  }
+
+  function differential(iconName, title, text) {
+    return '<div class="differential reveal"><span class="diff-icon">' + ui.icon(iconName) + '</span><div><h3>' + title + "</h3><p>" + text + "</p></div></div>";
+  }
+
+  function testimonial(t) {
+    const initials = t.name.split(" ").map((n) => n[0]).slice(0, 2).join("");
+    return '<figure class="testimonial reveal">' +
+      '<div class="quote-mark" aria-hidden="true">“</div>' +
+      "<blockquote>" + t.quote + "</blockquote>" +
+      '<figcaption><span class="avatar">' + initials + '</span><div><strong>' + t.name + "</strong><span>" + t.role + '</span></div><span class="t-product">' + t.product + "</span></figcaption>" +
+      '<span class="t-demo mono">DEMONSTRAÇÃO</span>' +
+    "</figure>";
   }
 
   /* ---------------------------------- SOBRE -------------------------------- */
