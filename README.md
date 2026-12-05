@@ -1,5 +1,7 @@
 # Vértice 3D
 
+**Site publicado:** https://kaiodesouza07-cmd.github.io/site3dteste/
+
 Protótipo navegável de marketplace e estúdio de fabricação digital. Aplicação estática em HTML, CSS e JavaScript puro, sem build, sem dependências e sem backend. Todos os dados são locais e de demonstração.
 
 ## Como abrir
